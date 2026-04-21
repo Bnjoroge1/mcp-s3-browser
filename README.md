@@ -134,7 +134,3 @@ Install as a dev extension in Zed:
 - optional Docker-aware discovery helpers
 - a custom browser panel if and when Zed exposes extension UI APIs
 
-## Submission Notes
-
-- Zed submission draft: `docs/zed-submission.md`
-- Maintainer publishing checklist: `docs/publishing.md`
