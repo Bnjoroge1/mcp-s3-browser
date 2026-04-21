@@ -1,0 +1,11 @@
+id = "mcp-s3-browser"
+name = "MCP S3 Browser"
+description = "Browse S3 and S3-compatible object stores from Zed through MCP tools."
+version = "0.1.0"
+schema_version = 1
+authors = ["Bill"]
+repository = "https://github.com/Bnjoroge1/mcp-s3-browser"
+icon = "icon.svg"
+
+[context_servers.s3-browser]
+name = "S3 Browser"
