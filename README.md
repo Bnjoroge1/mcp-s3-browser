@@ -1,8 +1,11 @@
 # MCP S3 Browser for Zed
 
+[![CI](https://github.com/Bnjoroge1/mcp-s3-browser/actions/workflows/ci.yml/badge.svg)](https://github.com/Bnjoroge1/mcp-s3-browser/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/Bnjoroge1/mcp-s3-browser/blob/main/LICENSE)
+
 MCP S3 Browser is a Zed MCP extension for browsing S3 and S3-compatible object stores such as Garage and SeaweedFS.
 
-This first version is intentionally focused on the workflows you called out:
+## Features
 
 - list configured connections
 - list buckets
@@ -11,15 +14,15 @@ This first version is intentionally focused on the workflows you called out:
 - inspect object metadata
 - preview text objects
 
-## What this can and cannot do today
+## How It Works
 
-Zed's current extension API supports MCP servers, but it does not yet let extensions add arbitrary custom panels or replace the built-in project tree. That means this extension integrates through the Agent Panel and MCP tools, not by adding a new left-hand file browser panel.
+Zed's current extension API supports MCP servers, but it does not yet let extensions add arbitrary custom panels or replace the built-in project tree. This extension integrates through the Agent Panel and MCP tools.
 
 That still makes it useful for remote object storage workflows:
 
 - if your Zed project is remote over SSH, the MCP server runs against that project configuration
 - if Garage or SeaweedFS is reachable on the remote host, the extension can talk to it directly
-- if you already mount object storage into the remote filesystem, you can open that mount in Zed's normal project browser and use this extension only for S3-native listing/search
+- if you already mount object storage into the remote filesystem, you can open that mount in Zed's normal project browser and use this extension only for S3-native listing and search
 
 ## Configuration
 
@@ -77,7 +80,7 @@ The extension exposes these MCP tools:
 - `head_object`
 - `read_object_text`
 
-## Remote Garage example
+## Remote Garage Example
 
 For a Garage container running inside a remote VM:
 
@@ -87,7 +90,7 @@ For a Garage container running inside a remote VM:
 4. Trust the worktree if Zed prompts you.
 5. Open the Agent Panel and use the S3 Browser tools.
 
-## Local development
+## Development
 
 Install dependencies and build the bundled server:
 
@@ -96,20 +99,20 @@ npm install
 npm run build
 ```
 
-To run tests:
+Run tests:
 
 ```bash
 npm test
 ```
 
-To verify everything before publishing:
+Run the full verification suite:
 
 ```bash
 npm run check
 cargo check --target wasm32-wasip2
 ```
 
-To install as a dev extension in Zed:
+Install as a dev extension in Zed:
 
 1. Install the Rust target if needed: `rustup target add wasm32-wasip2`
 2. In Zed, open `zed: extensions`
@@ -118,26 +121,20 @@ To install as a dev extension in Zed:
 
 ## Architecture
 
-- `src/lib.rs`: minimal Zed extension entrypoint that loads project settings and launches the bundled MCP server
+- `src/lib.rs`: Zed extension entrypoint that loads project settings and launches the bundled MCP server
 - `server/src/index.js`: MCP tool registrations
 - `server/src/config.js`: settings parsing and environment-variable interpolation
 - `server/src/s3.js`: S3 client and object-store operations
 
-## Publishing
-
-Before submitting this extension to the Zed registry:
-
-1. Make sure the public repository at `https://github.com/Bnjoroge1/mcp-s3-browser` is up to date.
-2. Make sure `server/dist/index.mjs` is committed, since the extension launches that bundled file at runtime.
-3. Test install it as a dev extension in Zed.
-4. Follow Zed's publishing flow to submit the GitHub repository to the extension registry.
-
-A fuller checklist is in `docs/publishing.md`.
-
-## Future work
+## Roadmap
 
 - object download to a temporary file and open in Zed
 - richer prefix and pseudo-folder navigation
 - binary previews for common asset types
 - optional Docker-aware discovery helpers
 - a custom browser panel if and when Zed exposes extension UI APIs
+
+## Submission Notes
+
+- Zed submission draft: `docs/zed-submission.md`
+- Maintainer publishing checklist: `docs/publishing.md`
